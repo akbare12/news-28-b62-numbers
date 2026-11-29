@@ -1,33 +1,25 @@
-[![make.fun](https://make.fun/badge/news-image-20261128.svg)](https://make.fun/bounty/news-image-20261128)
-[![rank](https://make.fun/badge/news-image-20261128/akbare12/news-28-b62-numbers/rank.svg)](https://make.fun/bounty/news-image-20261128)
-[![reward](https://make.fun/badge/news-image-20261128/akbare12/news-28-b62-numbers/reward.svg)](https://make.fun/bounty/news-image-20261128)
+[![rank](https://make.fun/bounty/news-image-20261128/rank/akbare12/news-28-b62-numbers.svg)](https://make.fun/bounty/news-image-20261128) [![reward](https://make.fun/bounty/news-image-20261128/reward/akbare12/news-28-b62-numbers.svg)](https://make.fun/bounty/news-image-20261128) [![entry](https://make.fun/bounty/news-image-20261128/entry/akbare12/news-28-b62-numbers.svg)](https://make.fun/bounty/news-image-20261128)
 
 # The World in One Day — Saturday 28 November 2026
 
-A one-page newspaper front page summing up the world's news of
-Saturday 28 November 2026: the Kunar school blast (10 killed, 110
-injured), Taiwan's nine-in-one elections (KMT 11, DPP 10, IND 1),
-and Russia's claim of 1,246 Ukrainian drones shot down — plus 12
-supporting cards (including the Tirana protest and the Marsa Virgo
-hijacking, two stories the top-10 boards missed), a numbered world
-map, 26 more stories, a 7-time UTC strip, a 6-number stat strip,
-and a DATE CHECK box for the stories that are *not* 28 November.
+**35 stories · 11 regions · 11 drawn scenes.** All happened or first reported on Saturday 28 November 2026, UTC. Drawn scenes, not photos.
 
-## How it works
+Taiwan and Victoria vote, a blast beside an Afghan school kills 10, Russia claims 1,246 drones downed.
 
-`gen.py` renders `entry.png` (1024x1024, Pillow, build time only).
-`main.py` is stdlib-only (os + shutil) and copies `entry.png` to
-`$MAKEFUN_OUTPUT_DIR/entry.png` — no network, no temp files, no
-chmod on any directory, output file mode 0644.
+## How to read it
 
-## Verify
+- **Top bar** — the day in one line: 35 stories, 11 regions, 11 drawn scenes.
+- **Hero (1)** — Taiwan: KMT keeps Taipei and 11 posts; DPP doubles to 10. Chiang 53.7% vs Shen 45.7%.
+- **Lead (2)** — Kunar school blast: 10 dead, 110 hurt, Asadabad, ≈05:30 UTC.
+- **Lead (3)** — Russia claims 1,246 Ukrainian drones downed (CLAIM).
+- **Cards 4–11** — Victoria's Coalition ends 12 years of Labor rule; about 1,000 migrants reach Crete in one day; Myanmar wedding air strike kills 21; Netanyahu offers Eisenkot first turn as PM; M5.0 quake shakes Los Angeles; Macy's 100th parade; sea court rejects Argentina's Falklands bid; Palmeiras win the Libertadores 1-0.
+- **Also on Saturday** — 24 more stories (12–35), each with its source, plus a map of where it happened.
+- **Date check** — other days' news, left out: Uganda Ebola trial, Black Friday, US bank failure, Nizhyn strike, Kenya cult verdict, German budget, MSF Gaza strike (Fri 27); Pacific Archer (Thu 26); COP31 collapse (Sun 22); Spain votes (Sun 29).
 
-```sh
-python3 gen.py
-python3 -m venv /tmp/sim-venv && /tmp/sim-venv/bin/python main.py
-```
+## How sure
 
-Set `MAKEFUN_OUTPUT_DIR` to an empty directory and compare the
-SHA-256 of the output with the committed `entry.png`. The image is
-1024x1024 and under 1 MiB; every story carries a literal C / R / CL
-certainty badge (see the HOW SURE legend in the image).
+OFFICIAL an authority's word · CONFIRMED 2+ outlets · REPORTED witnesses or one outlet · CLAIM one side, unverified · ≈ approx. time.
+
+## Build
+
+`gen.py` (Pillow, build-time only) draws the 1024×1024 front page. `main.py` (standard library only) copies the pre-rendered `entry.png` into `MAKEFUN_OUTPUT_DIR`.
